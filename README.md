@@ -1,35 +1,37 @@
-# 🏥 SQL Database Portfolio: Hospital Management & Job Vault
+# 🏥 Hospital Management System (HMS) - Database Schema
 
-Welcome to my SQL database portfolio! This repository contains comprehensive database schemas designed for real-world scenarios, focusing on data integrity, relational mapping, and complex reporting.
+A robust, relational database architecture designed to manage core hospital operations, including patient registration, staff management, diagnostic reporting, and billing processes.
 
-## 📁 Projects Overview
+## 🚀 Key Features
 
-### 1. Hospital Management System (HMS)
-A complete relational database to manage hospital operations, including patient care, staff management, and diagnostics.
-* **Key Tables:** Patients, Employees, Departments, Appointments, DiagnosticTests, TestReports, and Invoices.
-* **Key Features:**
-    * **Data Consistency:** Uses Primary and Foreign keys to link medical records with patients and doctors.
-    * **Reporting:** Includes a custom SQL View (`vwPatientsDetails`) that combines diagnostic results with billing and doctor information.
-    * **Automation:** Implements `IDENTITY` for auto-incrementing IDs and `DEFAULT GETDATE()` for transaction tracking.
+* **Comprehensive Data Model**: Includes 10+ interconnected tables managing everything from employee designations to patient blood groups.
+* **Data Integrity**: Uses primary and foreign key constraints to ensure consistent relationships between patients, doctors, and medical records.
+* **Operational Tracking**: Implements `IDENTITY` for automated ID generation and `DEFAULT GETDATE()` to track transaction times for reports and invoices.
+* **Advanced Reporting**: Features a pre-configured View (`vwPatientsDetails`) that joins multiple tables to provide a "one-stop" diagnostic report.
 
-### 2. Job Vault Database
-A specialized schema designed to manage company information, professional contacts, and job-related metadata.
-* **Key Tables:** Company, CompanyAddress, CompanyContact, and Jobs.
-* **Key Features:**
-    * **Normalization:** High-level normalization ensures data like company addresses and contacts are stored efficiently without redundancy.
-    * **Professional Tracking:** Built to store social links (LinkedIn), registration numbers, and employee counts for corporate tracking.
+## 📊 Database Schema
+
+The system is organized into several functional areas:
+* **HR Management**: `Departments`, `Designations`, and `Employees`.
+* **Patient Records**: `Patients` and `BloodGroups`.
+* **Clinical Operations**: `Appointments`, `DiagnosticTests`, and `TestReports`.
+* **Inventory & Finance**: `Categories`, `Products`, `InventoryTransactions`, and `Invoices`.
+
+## 🛠️ Technical Details
+
+* **Language**: T-SQL (Microsoft SQL Server).
+* **Optimization**: Tables are normalized to reduce redundancy and ensure efficient querying.
+* **Sample Data**: Includes a DML script with 20+ records for each table to simulate a live hospital environment.
+
+## 🚀 Getting Started
+
+1.  **Environment**: Ensure you have SQL Server and SSMS (SQL Server Management Studio) installed.
+2.  **Schema Setup**: Execute `HospitalManagementDb.sql` to create the database and its structures.
+3.  **Data Population**: Execute `Hospital Management System DML.sql` to insert sample patients, doctors, and reports.
+4.  **Verification**: Run the following command to view consolidated patient reports:
+    ```sql
+    SELECT * FROM vwPatientsDetails;
+    ```
 
 ---
-
-## 🛠️ Tech Stack & Features
-* **Language:** T-SQL (Microsoft SQL Server)
-* **Architecture:** Relational Database Management System (RDBMS)
-* **Integrity:** Constraints, Null/Not Null rules, and Unique indexes.
-* **Scalability:** Designed to be easily integrated with backend frameworks like **Django**.
-
-## 📊 Database Schema Highlights
- *(Optional: Add an image link here if you generate one later)*
-
-### Example View: Patient Report
-```sql
-SELECT * FROM vwPatientsDetails;
+*Developed by Md. Sakib Howlader (Nawab Sakib)*
